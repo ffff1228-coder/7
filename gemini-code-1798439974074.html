@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的遊戲基地</title>
+  <style>
+    :root {
+      --bg: #070b16;
+      --card: rgba(17, 25, 48, 0.86);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --purple: #a855f7;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(34, 211, 238, 0.16), transparent 38%),
+        radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.2), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.1), transparent 38%),
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: auto, auto, auto, 36px 36px, 36px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, #f8fafc 10%, #67e8f9 50%, #c084fc 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card-rps:hover {
+      border-color: rgba(34, 211, 238, 0.7);
+      box-shadow: 0 22px 50px rgba(34, 211, 238, 0.22);
+    }
+
+    .card-dice:hover {
+      border-color: rgba(168, 85, 247, 0.75);
+      box-shadow: 0 22px 50px rgba(168, 85, 247, 0.25);
+    }
+
+    .banner {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 3.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-rps {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(37, 99, 235, 0.22));
+      border-bottom: 1px solid rgba(34, 211, 238, 0.22);
+    }
+
+    .banner-dice {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.38), rgba(245, 158, 11, 0.24));
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+    }
+
+    .slot-label {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(7, 11, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+    }
+
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 13px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      letter-spacing: 0.03em;
+      transition: filter 0.2s, transform 0.15s;
+    }
+
+    .play-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-rps {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-dice {
+      background: linear-gradient(135deg, #7c3aed, #d97706);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.84rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge"><span class="status-dot"></span> GAME LOBBY ONLINE</div>
+      <!-- 👇 把下方括號文字換成你的暱稱喔！ -->
+      <h1>（填入你的名字）的遊戲基地</h1>
+      <p class="subtitle">歡迎來到我的專屬網頁遊戲大廳！挑選一款挑戰，直接用瀏覽器開玩吧。</p>
+    </header>
+
+    <main class="grid">
+      <!-- 卡片 1：猜拳終極大對決 -->
+      <article class="game-card card-rps">
+        <div class="banner banner-rps">
+          <span class="slot-label">GAME 01</span>
+          <span>✊</span><span>✋</span><span>✌️</span>
+        </div>
+        <div class="card-body">
+          <h2>猜拳終極大對決</h2>
+          <div class="tags">
+            <span class="tag">先搶 5 勝</span>
+            <span class="tag">三大裝備</span>
+            <span class="tag">電腦對戰</span>
+          </div>
+          <p class="desc">
+            登入冒險者身分，挑選黃金聖劍、魔法魔杖或爆擊鍵盤，與電腦展開先獲得 5 勝的剪刀石頭布對決！
+          </p>
+          <a class="play-btn btn-rps" href="rps.html">開始遊玩 →</a>
+        </div>
+      </article>
+
+      <!-- 卡片 2：擲雙骰子大對決 -->
+      <article class="game-card card-dice">
+        <div class="banner banner-dice">
+          <span class="slot-label">GAME 02</span>
+          <span>🎲</span><span>🗺️</span><span>🎲</span>
+        </div>
+        <div class="card-body">
+          <h2>擲雙骰子大對決</h2>
+          <div class="tags">
+            <span class="tag">豹子通殺</span>
+            <span class="tag">12 格地圖</span>
+            <span class="tag">4 大幸運技能</span>
+          </div>
+          <p class="desc">
+            雙骰大富翁幸運技能爭霸戰！豹子通殺、比拚點數，搶先跑完 2 圈共 24 步奪冠。善用魔法紫、星空藍、勇氣紅、幸運金與許願池逆轉戰局！
+          </p>
+          <a class="play-btn btn-dice" href="dice.html">開始遊玩 →</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      HTML · CSS · JavaScript ｜ 點擊上方卡片即可進入遊戲
+    </footer>
+  </div>
+</body>
+</html>
